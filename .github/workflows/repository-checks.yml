@@ -1,0 +1,106 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly on Monday at 04:23 UTC.
+    - cron: '23 4 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  static-checks:
+    name: Static repository checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Validate manifest syntax
+        run: python3 tools/verify-manifest-revisions.py --mode syntax
+
+      - name: Verify SHA-256 records
+        run: sha256sum -c checksums/SHA256SUMS
+
+      - name: Check shell syntax and lint
+        run: |
+          bash -n scripts/build-base.sh
+          bash -n tools/verify-pinned-subset.sh
+          bash -n tools/test-build-script.sh
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y shellcheck
+          fi
+          shellcheck -S warning \
+            scripts/build-base.sh \
+            tools/verify-pinned-subset.sh \
+            tools/test-build-script.sh
+
+      - name: Test build script host checks
+        run: bash tools/test-build-script.sh
+
+      - name: Run repository checks
+        run: python3 tools/check-repository.py
+
+  powershell-syntax:
+    name: PowerShell wrapper syntax
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Parse build-base.ps1 with Windows PowerShell
+        shell: powershell
+        run: |
+          $tokens = $null
+          $errors = $null
+          $path = Join-Path (Get-Location).Path 'scripts\build-base.ps1'
+          [System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.Message }
+            exit 1
+          }
+          Write-Host 'PowerShell syntax: OK'
+
+  revision-availability:
+    name: Pinned revision availability
+    # Heavy network check: run manually, weekly, and on pushes to main.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Verify every pinned project and commit
+        run: |
+          python3 tools/verify-manifest-revisions.py \
+            --mode network --jobs 8 --timeout 45 --retries 2 \
+            --report-json manifest-verification.json \
+            --report-tsv manifest-verification.tsv
+
+      - name: Upload verification reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manifest-verification
+          path: |
+            manifest-verification.json
+            manifest-verification.tsv
+          if-no-files-found: ignore

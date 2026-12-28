@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="archTitle archDesc">
+  <title id="archTitle">MIUI 11 J3 port architecture</title>
+  <desc id="archDesc">Design baseline diagram with five layers: J3 hardware foundation, Android 9 LineageOS 16 base, binder protocol 8 gate, MIUI 11 donor platform, and port glue with verification. Nothing above the base is built.</desc>
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07101d"/>
+      <stop offset="1" stop-color="#0c1628"/>
+    </linearGradient>
+    <pattern id="agrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#9cc7ff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <filter id="ashadow" x="-10%" y="-20%" width="120%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#48627f"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#abg)"/>
+  <rect width="1200" height="760" fill="url(#agrid)"/>
+
+  <text x="60" y="46" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="800" fill="#f8fafc">Port architecture</text>
+  <text x="60" y="72" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#94a3b8">Design baseline. Hardware stays J3-owned; MIUI sits above the base after the base-build and binder gates.</text>
+  <g font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700">
+    <circle cx="882" cy="56" r="4" fill="#34d399"/><text x="892" y="60" fill="#a7f3d0">J3-owned</text>
+    <circle cx="962" cy="56" r="4" fill="#fbbf24"/><text x="972" y="60" fill="#fde68a">Gate</text>
+    <circle cx="1026" cy="56" r="4" fill="#fb923c"/><text x="1036" y="60" fill="#fdba74">Donor</text>
+    <circle cx="1096" cy="56" r="4" fill="#38bdf8"/><text x="1106" y="60" fill="#bae6fd">New work</text>
+  </g>
+
+  <!-- Layer 1 -->
+  <g filter="url(#ashadow)">
+    <rect x="60" y="96" width="1080" height="102" rx="16" fill="#101c2f" stroke="#253a55"/>
+    <rect x="60" y="96" width="6" height="102" rx="3" fill="#34d399"/>
+    <rect x="82" y="116" width="118" height="27" rx="13.5" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.42"/>
+    <text x="141" y="134" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#a7f3d0">KEEP · J3</text>
+    <text x="220" y="135" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">1 · J3 hardware foundation</text>
+    <text x="220" y="158" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#a9bbd2">Samsung bootloader (never replaced) · 3.10.100 kernel + DTB · HALs · J3 vendor blobs · init</text>
+    <g font-family="'SFMono-Regular', Consolas, monospace" font-size="11">
+      <rect x="220" y="169" width="132" height="22" rx="11" fill="#0a1423" stroke="#263a55"/><text x="286" y="184" text-anchor="middle" fill="#9fc4e8">system 2,048 MiB</text>
+      <rect x="360" y="169" width="136" height="22" rx="11" fill="#0a1423" stroke="#263a55"/><text x="428" y="184" text-anchor="middle" fill="#9fc4e8">no vendor partition</text>
+      <rect x="504" y="169" width="148" height="22" rx="11" fill="#0a1423" stroke="#263a55"/><text x="578" y="184" text-anchor="middle" fill="#9fc4e8">ARM32 · Mali-400 MP</text>
+      <rect x="660" y="169" width="114" height="22" rx="11" fill="#0a1423" stroke="#263a55"/><text x="717" y="184" text-anchor="middle" fill="#9fc4e8">720×1280 · 320dpi</text>
+    </g>
+  </g>
+  <line x1="600" y1="198" x2="600" y2="222" stroke="#48627f" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2 -->
+  <g filter="url(#ashadow)">
+    <rect x="60" y="226" width="1080" height="102" rx="16" fill="#101c2f" stroke="#4b3c1e"/>
+    <rect x="60" y="226" width="6" height="102" rx="3" fill="#fbbf24"/>
+    <rect x="82" y="246" width="118" height="27" rx="13.5" fill="#fbbf24" fill-opacity="0.11" stroke="#fbbf24" stroke-opacity="0.42"/>
+    <text x="141" y="264" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#fde68a">BASE GATE</text>
+    <text x="220" y="265" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">2 · Android 9 base — pinned LineageOS 16.0 j3xnlte</text>
+    <text x="220" y="288" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#a9bbd2">All 718 full-manifest pins and 9 overlay pins verified reachable · tree source only, not built yet</text>
+    <g font-family="'SFMono-Regular', Consolas, monospace" font-size="11">
+      <rect x="220" y="299" width="178" height="22" rx="11" fill="#0a1423" stroke="#4b3c1e"/><text x="309" y="314" text-anchor="middle" fill="#fde68a">binder protocol 7 initially</text>
+      <rect x="406" y="299" width="164" height="22" rx="11" fill="#0a1423" stroke="#263a55"/><text x="488" y="314" text-anchor="middle" fill="#9fc4e8">reproducible build needed</text>
+      <rect x="578" y="299" width="144" height="22" rx="11" fill="#0a1423" stroke="#263a55"/><text x="650" y="314" text-anchor="middle" fill="#9fc4e8">host limits documented</text>
+    </g>
+  </g>
+  <line x1="600" y1="328" x2="600" y2="352" stroke="#48627f" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: binder bridge -->
+  <g filter="url(#ashadow)">
+    <rect x="60" y="356" width="1080" height="96" rx="16" fill="#151a33" stroke="#4f4695"/>
+    <rect x="60" y="356" width="6" height="96" rx="3" fill="#a78bfa"/>
+    <rect x="82" y="376" width="118" height="27" rx="13.5" fill="#a78bfa" fill-opacity="0.12" stroke="#a78bfa" stroke-opacity="0.45"/>
+    <text x="141" y="394" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10" font-weight="700" fill="#ddd6fe">DECISION</text>
+    <text x="220" y="391" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#f1f5f9">3 · Binder boundary — target protocol 8 on the existing 32-bit ARM kernel</text>
+    <text x="220" y="413" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.8" fill="#b9b3df">Add ARM 8-byte get_user() support and 64-bit size checks · clean userspace rebuild · security review</text>
+    <g font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5">
+      <rect x="220" y="422" width="262" height="21" rx="10.5" fill="#0b1022" stroke="#4f4695"/><text x="351" y="436" text-anchor="middle" fill="#ddd6fe">fallback: protocol 7 + Java/resource components</text>
+      <rect x="490" y="422" width="178" height="21" rx="10.5" fill="#0b1022" stroke="#4f4695"/><text x="579" y="436" text-anchor="middle" fill="#ddd6fe">status: decided, not implemented</text>
+    </g>
+  </g>
+  <line x1="600" y1="452" x2="600" y2="476" stroke="#48627f" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4 -->
+  <g filter="url(#ashadow)">
+    <rect x="60" y="480" width="1080" height="104" rx="16" fill="#101c2f" stroke="#593a28"/>
+    <rect x="60" y="480" width="6" height="104" rx="3" fill="#fb923c"/>
+    <rect x="82" y="500" width="118" height="27" rx="13.5" fill="#fb923c" fill-opacity="0.12" stroke="#fb923c" stroke-opacity="0.42"/>
+    <text x="141" y="518" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#fed7aa">AFTER GATE</text>
+    <text x="220" y="519" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">4 · MIUI 11 platform — Redmi 6A (cactus) donor</text>
+    <text x="220" y="542" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#a9bbd2">Framework · services · SystemUI · launcher · Settings · stock apps — merged only after both gates pass</text>
+    <g font-family="'SFMono-Regular', Consolas, monospace" font-size="11">
+      <rect x="220" y="553" width="158" height="22" rx="11" fill="#0a1423" stroke="#593a28"/><text x="299" y="568" text-anchor="middle" fill="#fed7aa">V11.0.9.0.PCBMIXM</text>
+      <rect x="386" y="553" width="158" height="22" rx="11" fill="#0a1423" stroke="#263a55"/><text x="465" y="568" text-anchor="middle" fill="#9fc4e8">arm32 apps · protocol 8</text>
+      <rect x="552" y="553" width="198" height="22" rx="11" fill="#0a1423" stroke="#263a55"/><text x="651" y="568" text-anchor="middle" fill="#9fc4e8">system data ≈2,395 MiB vs 2,048 MiB</text>
+    </g>
+  </g>
+  <line x1="600" y1="584" x2="600" y2="608" stroke="#48627f" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 5 -->
+  <g filter="url(#ashadow)">
+    <rect x="60" y="612" width="1080" height="104" rx="16" fill="#101c2f" stroke="#1e4a6b"/>
+    <rect x="60" y="612" width="6" height="104" rx="3" fill="#38bdf8"/>
+    <rect x="82" y="632" width="118" height="27" rx="13.5" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.42"/>
+    <text x="141" y="650" text-anchor="middle" font-family="'SFMono-Regular', Consolas, monospace" font-size="10.5" font-weight="700" fill="#bae6fd">VERIFY</text>
+    <text x="220" y="651" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="19" font-weight="700" fill="#f1f5f9">5 · Port glue and verification</text>
+    <text x="220" y="674" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="13.5" fill="#a9bbd2">720×1280 overlays · signatures &amp; permissions · enforcing SELinux · size trim · asserted recovery ZIP</text>
+    <g font-family="'SFMono-Regular', Consolas, monospace" font-size="11">
+      <rect x="220" y="685" width="248" height="22" rx="11" fill="#0a1423" stroke="#1e4a6b"/><text x="344" y="700" text-anchor="middle" fill="#bae6fd">hardware suite H-01…H-20 + X-01/X-02</text>
+      <rect x="476" y="685" width="142" height="22" rx="11" fill="#0a1423" stroke="#1e4a6b"/><text x="547" y="700" text-anchor="middle" fill="#bae6fd">all tests NOT RUN</text>
+      <rect x="626" y="685" width="166" height="22" rx="11" fill="#0a1423" stroke="#1e4a6b"/><text x="709" y="700" text-anchor="middle" fill="#bae6fd">no flashable image exists</text>
+    </g>
+  </g>
+
+  <text x="60" y="744" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#6f819b">Design baseline only. Layer 2 has not been compiled; layers 4–5 do not exist yet. See docs/architecture.md for ownership rules and risks.</text>
+</svg>
