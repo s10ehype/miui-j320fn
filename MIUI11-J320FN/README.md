@@ -36,6 +36,7 @@ Research checked: **2026-12-28**.
 | [docs/porting-guide.md](docs/porting-guide.md) | Staged port plan, gates, tests, rollback, recovery ZIP requirements |
 | [docs/compatibility.md](docs/compatibility.md) | Three-status compatibility table and risk register |
 | [docs/build-guide.md](docs/build-guide.md) | Reproducible build plan, pinned sources, known gaps, validation |
+| [scripts/README.md](scripts/README.md) | Build script usage on Linux/WSL2 and Windows (WSL2 launcher) |
 | [docs/build-attempt-2026-12-28.md](docs/build-attempt-2026-12-28.md) | Build-host limits, pinned-subset sync evidence, logs, and checksum status |
 | [manifest/README.md](manifest/README.md) | Pinned LineageOS 16.0 base manifests and recovered vendor/common revisions |
 | [checksums/README.md](checksums/README.md) | SHA-256 records for manifests and verification logs (no ROM exists) |
@@ -67,7 +68,7 @@ MIUI11-J320FN/
 ├── system/       System app, overlay, font, sound, and asset staging
 ├── patches/      Reviewed patches, one directory per upstream project
 ├── tools/        Verification, audit, and packaging tools (pinned-subset sync check included)
-├── scripts/      Build and test scripts (added when implemented)
+├── scripts/      Build scripts (WSL2/Linux build-base.sh; Windows build-base.ps1 and .cmd)
 ├── recovery/     Recovery-flashable ZIP template and scripts (no build present)
 └── builds/       Local build outputs only; never commit ROMs or images
 ```
@@ -76,7 +77,7 @@ MIUI11-J320FN/
 
 **Milestone 1 (research) has a documented baseline.** It is not a green light to flash anything.
 
-The missing base dependencies are recovered and a pinned LineageOS 16.0 manifest is prepared in [manifest/](manifest/README.md). The base build is not reproduced: this VM lacks disk, RAM, CPU, and JDK. The host limits and a successful 7-project subset sync are recorded in [docs/build-attempt-2026-12-28.md](docs/build-attempt-2026-12-28.md). Before any MIUI work, the project still needs a reproducible Android 9 base build and a decision on the binder-width barrier. See [TODO.md](TODO.md).
+The missing base dependencies are recovered and a pinned LineageOS 16.0 manifest is prepared in [manifest/](manifest/README.md). A build script for Linux/WSL2 and a Windows/WSL2 launcher are ready in [scripts/](scripts/README.md). The base build is not reproduced: this VM lacks disk, RAM, CPU, and JDK. The host limits and a successful 7-project subset sync are recorded in [docs/build-attempt-2026-12-28.md](docs/build-attempt-2026-12-28.md). Before any MIUI work, the project still needs a reproducible Android 9 base build and a decision on the binder-width barrier. See [TODO.md](TODO.md).
 
 ## Licensing in one paragraph
 

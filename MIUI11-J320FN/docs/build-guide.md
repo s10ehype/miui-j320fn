@@ -63,7 +63,29 @@ The prepared manifests are:
 
 ## 4. Pinned build sequence (manifest checked; build not yet run)
 
-This sequence is for the base, not a MIUI build. Use the fully pinned manifest. From a local clone of this repository (example uses branch `main`):
+This sequence is for the base, not a MIUI build.
+
+### Automated build script (recommended)
+
+Use [scripts/build-base.sh](../scripts/build-base.sh) on Linux or WSL2. It checks the host, syncs the pinned manifest, records `repo manifest -r`, builds `lineage_j3xnlte-userdebug`, and writes a `.sha256` file next to the ROM ZIP. Logs go to `$HOME/miui-j320fn-build/logs/` by default, outside Git.
+
+```bash
+bash MIUI11-J320FN/scripts/build-base.sh --check-only
+bash MIUI11-J320FN/scripts/build-base.sh
+```
+
+On Windows, use PowerShell with WSL2. Native Windows cannot build Android 9.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\MIUI11-J320FN\scripts\build-base.ps1 -CheckOnly
+powershell -ExecutionPolicy Bypass -File .\MIUI11-J320FN\scripts\build-base.ps1
+```
+
+`scripts\build-base.cmd` is a Command Prompt wrapper for the same PowerShell script. Options: `--build-root`, `--jobs`, `--skip-sync`, `--check-only`, `--allow-low-disk` (Windows: `-BuildRoot`, `-Jobs`, `-SkipSync`, `-CheckOnly`, `-AllowLowDisk`). See [scripts/README.md](../scripts/README.md) for details, defaults, and WSL2 notes. The script was syntax-checked and its host-check path was tested on Linux; a full sync and build were not run here.
+
+### Manual sequence
+
+Use the fully pinned manifest from a local clone of this repository (example uses branch `main`):
 
 ```bash
 repo init -u file:///path/to/miui11-j320fn-repo -b main \
