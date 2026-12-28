@@ -1,0 +1,32 @@
+date_utc: 2026-12-28T19:58:13Z
+manifest: /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/manifest/lineage-16.0-j3xnlte-pinned.xml
+manifest_sha256: 8ca48f20b515cc20213ada939b9b4f8b1e28c8ae78d802a5574c176ecfbba61d
+git: git version 2.43.0
+python: Python 3.12.3
+work_dir: /tmp/miui-j3xnlte-pinned-subset
+subset projects (7): device/samsung/j3xnlte device/samsung/sharkls-common vendor/samsung/common vendor/sprd hardware/samsung external/sony/boringssl-compat external/avb
+
+Downloading repo launcher...
+repo_launcher: repo launcher version 2.75
+
++ repo init (depth 1)
+
+repo has been initialized in /tmp/miui-j3xnlte-pinned-subset/tree
+
++ repo sync subset
+Finalizing sync state...
+repo sync has finished successfully.
+
+OK device/samsung/j3xnlte eab7b6a967c9162fe9cbcfd9258194d0c8f96a65 | 2026-12-20 j3xnlte: Add NFC JNI build fix as a patch
+OK device/samsung/sharkls-common 92dbe4b904aaba96d6d699461ed1dd5b37c39fdc | 2026-12-20 sharkls: sepolicy: make SELinux enforcing work
+OK vendor/samsung/common 6435ca544200336366d66076318c3ecc37161944 | 2026-12-20 strongswan: fix build on Android 9
+OK vendor/sprd 26ffdee7c6c5e267d77493ab0c11cfd37355a955 | 2026-12-20 libbt: log why the BT UART cannot be opened
+OK hardware/samsung 871d3f4777603ff6c33a021fc38c9b2265c54f83 | 2022-02-13 Automatic translation import
+OK external/sony/boringssl-compat a6bd2c1296d9a27db4406805b9e6cc9e06a83229 | 2017-09-13 boringssl-compat: Update for O
+OK external/avb 791f6c3648dd9cea987396375592217b81898dd3 | 2018-02-27 Implement support for on-device persistent digests. am: fd0ba0d491 am: 37c19a98c7 am: aa350af3d0
+subset verification: 7/7 revisions match the pinned manifest
+
++ disk use of this subset only
+531M	/tmp/miui-j3xnlte-pinned-subset/tree
+
+subset sync OK (no compile was run)

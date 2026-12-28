@@ -1,0 +1,97 @@
+MIUI11-J320FN
+=============
+
+Copyright and licence notice. Checked 2026-12-28.
+
+1. Project licence
+------------------
+
+Unless a file says otherwise, original documentation, scripts, patches, and
+other project work in this repository are licensed under the Apache License,
+Version 2.0. See LICENSE.
+
+2. Independence and trademarks
+------------------------------
+
+This is an independent community research project. It is not affiliated with,
+sponsored by, or endorsed by:
+
+- Xiaomi Inc. or any Xiaomi affiliate;
+- Samsung Electronics Co., Ltd. or any Samsung affiliate;
+- the LineageOS project;
+- TeamWin Recovery Project (TWRP);
+- the authors of the device, kernel, common, or vendor trees named in the docs.
+
+MIUI, Xiaomi, Redmi, Samsung, Galaxy, Android, LineageOS, and TWRP are
+trademarks or registered trademarks of their respective owners. Their names
+are used only to describe the work and the target devices.
+
+3. No proprietary components in this repository
+-----------------------------------------------
+
+This repository does not contain:
+
+- Xiaomi MIUI system images, applications, framework files, resources, fonts,
+  sounds, wallpapers, or boot animations;
+- Samsung stock firmware, boot images, EFS data, vendor blobs, or proprietary
+  applications;
+- Spreadtrum/UNISOC, Qualcomm, MediaTek, or other proprietary firmware or
+  vendor libraries.
+
+Do not add such files to a commit. Keep them in a local, access-controlled
+working directory. Publish checksums, file inventories, and patches instead,
+unless the rightsholder gives written permission.
+
+4. Xiaomi MIUI terms
+--------------------
+
+The Xiaomi Operating System User Agreement (terms.miui.com) states, in summary:
+
+- Xiaomi owns the operating-system software and services (clause 1.1).
+- The user receives a personal, non-transferable, non-sublicensable,
+  non-exclusive licence (clause 2.1).
+- The user may install and use the software for non-commercial purposes on a
+  Xiaomi device, but may not copy, modify, or create derivative works from it
+  without permission (clause 2.2).
+- The user may not install the software on other devices without Xiaomi's
+  express permission (clause 2.3).
+- Commercial sale, copying, or distribution needs Xiaomi's written
+  permission (clause 2.2).
+
+Open-source components keep their own licences; the Xiaomi agreement says
+those licences take priority for those components (clause 1.3.3).
+
+Sources:
+- https://terms.miui.com/
+- https://terms.miui.com/doc/eula/cn.html
+- https://terms.miui.com/doc/miuirom.html
+
+Consequences for this project:
+
+- Do not publish a ROM ZIP or system image that contains Xiaomi proprietary
+  files without permission from Xiaomi and any other rightsholders.
+- Local research, backup, and interoperability work still need a legal review
+  before public distribution. This notice is not legal advice.
+- A public "build recipe" must not turn into a distribution of proprietary
+  components.
+
+5. Third-party open-source work
+-------------------------------
+
+The J3 Android 9 device, common, vendor, and kernel trees referenced in the
+docs are third-party open-source projects. They keep their own copyright
+notices and licences (for example Apache-2.0 and GPL-2.0). This project does
+not relicense them. If source or patches from those projects are reused, keep
+their notices.
+
+The Linux kernel is licensed under GPL-2.0 (with firmware and other
+exceptions noted in its source tree). Any distributed kernel binary must meet
+the GPL source-offer requirements.
+
+6. Reference links
+------------------
+
+- GNU GPL-2.0: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+- Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0
+- LineageOS: https://lineageos.org/
+- TWRP: https://twrp.me/

@@ -1,0 +1,7 @@
+8ca48f20b515cc20213ada939b9b4f8b1e28c8ae78d802a5574c176ecfbba61d  manifest/lineage-16.0-j3xnlte-pinned.xml
+026d96eee0b03a4274baa8a0878c5ebfa0f2bb87d0fb5229ec0cf52cc6168c53  manifest/local_manifest.xml
+a07132dd8bc2ada59376fbdcc3826621ce738b955d740c7eec57f517a7c3ecbc  tools/verify-pinned-subset.sh
+9f578f1d660925fa9eedce72b1a39538eacb911b6ba4d9471c927fa02839493c  logs/2026-12-28-build-attempt.log
+f8b0ae290a832b01f83641edbc2ab8962cd5f79b1b2b5fe01f398348cc702780  logs/2026-12-28-subset-sync.log
+e933614cc62e1300c89455738674dd772fdf77708f35bc469b46b94b31f14e31  docs/build-attempt-2026-12-28.md
+66a0f9a8f4c94947ced2c02ebc13941b76240923be6e49993989159dba3eed24  checksums/README.md

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!--
+    LineageOS 16.0 local manifest for Samsung Galaxy J3 (2016) j3xnlte / SM-J320FN.
+    Research checked: 2026-12-28.
+
+    Overlay for:
+      repo init -u https://github.com/LineageOS/android.git -b lineage-16.0
+    Copy this file to .repo/local_manifests/j3xnlte.xml before repo sync.
+
+    Every project below is pinned to a full commit SHA. This file pins only the
+    J3 device/common/vendor/kernel trees and the two extra LineageOS dependencies;
+    the LineageOS platform projects still follow the base manifest revision.
+    For a fully pinned platform, use lineage-16.0-j3xnlte-pinned.xml instead.
+
+    vendor/samsung/* and vendor/sprd point at repositories that contain
+    proprietary Samsung/Spreadtrum files. Never commit those files.
+  -->
+  <remote name="gitea" fetch="https://git.pawlick.ing/kangenterprises" />
+
+  <!-- J3 and shared sharkls trees (builder Gitea, branch lineage-16.0) -->
+  <project path="device/samsung/j3xnlte" name="android_device_samsung_j3xnlte.git" remote="gitea" revision="eab7b6a967c9162fe9cbcfd9258194d0c8f96a65" />
+  <project path="device/samsung/sharkls-common" name="android_device_samsung_sharkls-common.git" remote="gitea" revision="92dbe4b904aaba96d6d699461ed1dd5b37c39fdc" />
+  <project path="vendor/samsung/j3xnlte" name="android_vendor_samsung_j3xnlte.git" remote="gitea" revision="ad737a03772930d10658c6d8d91220c5be62dc8d" />
+  <project path="vendor/samsung/j3xlte" name="android_vendor_samsung_j3xlte.git" remote="gitea" revision="fc867562174ba7a7002915642e29ed56c8dd9b88" />
+  <project path="vendor/samsung/common" name="android_vendor_samsung_common.git" remote="gitea" revision="6435ca544200336366d66076318c3ecc37161944" />
+  <project path="vendor/sprd" name="android_vendor_sprd.git" remote="gitea" revision="26ffdee7c6c5e267d77493ab0c11cfd37355a955" />
+  <project path="kernel/samsung/sharkls" name="android_kernel_samsung_sharkls.git" remote="gitea" revision="6457de78a6d5d67ee885bc3a1ec40cb4bd6b65a4" />
+
+  <!-- Extra dependencies named by device/samsung/sharkls-common/lineage.dependencies -->
+  <project path="hardware/samsung" name="LineageOS/android_hardware_samsung" revision="871d3f4777603ff6c33a021fc38c9b2265c54f83" />
+  <project path="external/sony/boringssl-compat" name="LineageOS/android_external_sony_boringssl-compat" revision="a6bd2c1296d9a27db4406805b9e6cc9e06a83229" />
+</manifest>

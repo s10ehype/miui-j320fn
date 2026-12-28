@@ -1,0 +1,66 @@
+LineageOS 16.0 j3xnlte base build attempt - Freebuff VM
+date_utc: 2026-12-28T19:59:33Z
+result: BUILD NOT STARTED - host does not meet the build prerequisites
+
+## command attempts
+$ repo init -u file:///tmp/miui-verify/manifest-repo -b main -m MIUI11-J320FN/manifest/lineage-16.0-j3xnlte-pinned.xml --depth=1 --no-clone-bundle
+result: success (repo 2.75 parsed the pinned manifest)
+
+$ repo sync -c -j2 --no-clone-bundle --no-tags --force-sync -d <7 small subset paths>
+result: success; 7/7 checked-out HEADs match the pinned SHAs
+evidence: logs/2026-12-28-subset-sync.log
+subset disk use: 531 MiB for 7 of 718 projects (includes .repo metadata)
+
+$ repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags   # all 718 projects
+result: NOT RUN - free disk is far below the 250 GB reference minimum
+
+$ source build/envsetup.sh && breakfast j3xnlte && mka bacon
+result: NOT RUN - no JDK, no Android build packages, 2 cores, 3.8 GiB RAM, and 5 minute command limit
+ROM artifact: none
+ROM ZIP SHA-256: none (no ROM was built)
+
+## host facts
+$ uname -a
+Linux z4nljmma5y 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+$ cat /etc/os-release | head -3
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+$ nproc
+2
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       437Mi       2.3Gi       4.1Mi       1.4Gi       3.4Gi
+Swap:             0B          0B          0B
+$ df -h /workspace /tmp /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdc        7.8G  3.2M  7.8G   1% /workspace
+overlay         9.8G  1.1G  8.7G  11% /
+overlay         9.8G  1.1G  8.7G  11% /
+$ df -B1 /workspace /tmp /
+Filesystem       1B-blocks       Used  Available Use% Mounted on
+/dev/vdc        8350298112    3289088 8330231808   1% /workspace
+overlay        10464022528 1142374400 9304870912  11% /
+overlay        10464022528 1142374400 9304870912  11% /
+
+## build prerequisite checks
+repo     missing
+java     missing
+javac    missing
+make     /usr/bin/make
+gcc      /usr/bin/gcc
+curl     /usr/bin/curl
+unzip    /usr/bin/unzip
+python3  /usr/bin/python3
+git      /usr/bin/git
+java_version: /bin/bash: line 41: java: command not found
+repo_launcher_for_subset_test: 2.75 (downloaded to /tmp; not installed system-wide)
+swap: 0B
+command_time_limit: 300 seconds per terminal command (session tool limit)
+suggested_minimums: 8 CPU cores, 16 GB RAM, 250 GB free SSD, JDK and repo toolchain, stable broadband
+
+## conclusion
+A full Android 9 sync and build cannot run on this VM.
+Main limit: free disk is 7.8 GiB on /workspace and 8.7 GiB on the / overlay where /tmp lives (the build guide asks for 250 GB).
+Other limits: 3.8 GiB RAM (16 GB suggested), 2 CPU cores (8 suggested), no JDK, and a 5 minute command limit.
+The pinned manifest was still verified by syncing 7 small projects and checking their commits (see subset log).
