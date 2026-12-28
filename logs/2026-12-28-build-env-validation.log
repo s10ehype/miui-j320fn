@@ -1,0 +1,191 @@
+Build environment validation - 2026-12-28
+recorded_utc: 2026-12-28T21:21:32Z
+host: Linux z4nljmma5y 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+os: "Ubuntu 24.04.5 LTS"
+
+== host resources and versions ==
+git: git version 2.43.0
+python3: Python 3.12.3
+python: missing
+java: missing
+make: GNU Make 4.3
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+repo: missing from PATH
+Filesystem     1024-blocks    Used Available Capacity Mounted on
+/dev/vdc           8154588    4884   8133320       1% /workspace
+overlay           10218772 1470788   8731600      15% /
+overlay           10218772 1470788   8731600      15% /
+               total        used        free      shared  buff/cache   available
+Mem:            3910         453        1900           4        1842        3457
+Swap:              0           0           0
+nproc: 2
+
+== real host check-only (no stubs) ==
+command: bash MIUI11-J320FN/scripts/build-base.sh --check-only --build-root /tmp/j3-check-log
+LineageOS 16.0 j3xnlte base build
+date_utc: 2026-12-28T21:21:32Z
+manifest: /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/manifest/lineage-16.0-j3xnlte-pinned.xml
+build_root: /tmp/j3-check-log
+build_tree: /tmp/j3-check-log/tree
+log: /tmp/j3-check-log/logs/build-20261228-212132.log
+jobs: 2
+
+== Checking host prerequisites ==
+Missing required commands: bc bison flex gperf lzop pngcrush schedtool xsltproc
+Install the LineageOS 16 build packages before building.
+See docs/build-guide.md section 2 and docs/build-environment-validation-2026-12-28.md.
+git: git version 2.43.0
+python3: Python 3.12.3
+ERROR: 'python' not found. LineageOS 16 build scripts need Python 2.7 as the 'python' command.
+Install Python 2.7 and python-is-python2, or activate a Python 2.7 virtualenv.
+system java: not found (not required; pinned manifest includes prebuilts/jdk/jdk8 and prebuilts/jdk/jdk9)
+make: GNU Make 4.3
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+repo: not on PATH; a build run downloads the repo launcher to /tmp/j3-check-log/bin/repo
+cpu_cores: 2
+WARNING: 2 CPU cores detected. 8 cores are recommended; the build will be slow.
+ram_gb: 3
+WARNING: 3 GiB RAM detected. 16 GB is recommended; 8 GB or less risks Java/Soong out-of-memory errors.
+free_disk_gb: 8 at /tmp/j3-check-log (script minimum: 250 GB; guide recommends 250 GB)
+ERROR: only 8 GB free; 250 GB is required by this script.
+Use a larger disk, or pass --allow-low-disk to continue anyway. A full build can still fail.
+
+ERROR: Host prerequisite check failed. --check-only was given, so no sync or build was run.
+exit=1
+
+== stub host check-only (tests only) ==
+command: PATH=<stub-bin>:$PATH bash MIUI11-J320FN/scripts/build-base.sh --check-only --allow-low-disk --build-root /tmp/j3-check-log-stub
+LineageOS 16.0 j3xnlte base build
+date_utc: 2026-12-28T21:21:32Z
+manifest: /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/manifest/lineage-16.0-j3xnlte-pinned.xml
+build_root: /tmp/j3-check-log-stub
+build_tree: /tmp/j3-check-log-stub/tree
+log: /tmp/j3-check-log-stub/logs/build-20261228-212132.log
+jobs: 2
+
+== Checking host prerequisites ==
+git: git version 2.43.0
+python3: Python 3.12.3
+python: Python 2.7.18
+system java: not found (not required; pinned manifest includes prebuilts/jdk/jdk8 and prebuilts/jdk/jdk9)
+make: GNU Make 4.3
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+repo: not on PATH; a build run downloads the repo launcher to /tmp/j3-check-log-stub/bin/repo
+cpu_cores: 2
+WARNING: 2 CPU cores detected. 8 cores are recommended; the build will be slow.
+ram_gb: 3
+WARNING: 3 GiB RAM detected. 16 GB is recommended; 8 GB or less risks Java/Soong out-of-memory errors.
+free_disk_gb: 8 at /tmp/j3-check-log-stub (script minimum: 250 GB; guide recommends 250 GB)
+WARNING: continuing with low disk because --allow-low-disk was given.
+
+Prerequisite check finished. --check-only was given, so no sync or build was run.
+Log: /tmp/j3-check-log-stub/logs/build-20261228-212132.log
+exit=0
+
+== python 3 as 'python' rejection ==
+LineageOS 16.0 j3xnlte base build
+date_utc: 2026-12-28T21:21:32Z
+manifest: /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/manifest/lineage-16.0-j3xnlte-pinned.xml
+build_root: /tmp/j3-check-log-badpy
+build_tree: /tmp/j3-check-log-badpy/tree
+log: /tmp/j3-check-log-badpy/logs/build-20261228-212132.log
+jobs: 2
+
+== Checking host prerequisites ==
+git: git version 2.43.0
+python3: Python 3.12.3
+python: Python 3.12.3
+ERROR: LineageOS 16 build scripts need Python 2.7 as the 'python' command.
+Found: Python 3.12.3. Install python-is-python2 or activate a Python 2.7 virtualenv before building.
+system java: not found (not required; pinned manifest includes prebuilts/jdk/jdk8 and prebuilts/jdk/jdk9)
+make: GNU Make 4.3
+gcc: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+g++: g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+repo: not on PATH; a build run downloads the repo launcher to /tmp/j3-check-log-badpy/bin/repo
+cpu_cores: 2
+WARNING: 2 CPU cores detected. 8 cores are recommended; the build will be slow.
+ram_gb: 3
+WARNING: 3 GiB RAM detected. 16 GB is recommended; 8 GB or less risks Java/Soong out-of-memory errors.
+free_disk_gb: 8 at /tmp/j3-check-log-badpy (script minimum: 250 GB; guide recommends 250 GB)
+WARNING: continuing with low disk because --allow-low-disk was given.
+
+ERROR: Host prerequisite check failed. --check-only was given, so no sync or build was run.
+exit=1
+
+== option validation ==
+ERROR: --jobs must be a positive integer
+exit=1
+ERROR: Unknown option: --unknown-option (use --help)
+exit=1
+
+== build-script regression tests ==
+PASS: help exits 0 (exit 0)
+PASS: invalid --jobs exits 1 (exit 1)
+PASS: unknown option exits 1 (exit 1)
+PASS: low disk without override exits 1 (exit 1)
+PASS: stub host check-only exits 0 (exit 0)
+PASS: python 3 as python exits 1 (exit 1)
+build-script tests: 6 passed, 0 failed
+exit=0
+
+== bash -n ==
+MIUI11-J320FN/scripts/build-base.sh exit=0
+MIUI11-J320FN/tools/verify-pinned-subset.sh exit=0
+MIUI11-J320FN/tools/test-build-script.sh exit=0
+
+== shellcheck ==
+ShellCheck - shell script analysis tool
+version: 0.12.0
+exit=0
+
+== PowerShell parser (7.7.1) ==
+7.7.1
+PowerShell parse: OK
+exit=0
+
+== PowerShell wrapper behavior with fake wsl.exe on Linux ==
+-- help --
+Build the pinned LineageOS 16.0 j3xnlte base inside WSL2.
+
+Usage (PowerShell):
+exit=0
+-- negative Jobs --
+[31;1mWrite-Error: [31;1m-Jobs must be 0 (use the default) or a positive integer.[0m
+exit=1
+-- fake WSL2 check-only --
+WSL kernel: 7.0.0-38-generic
+Running build script in WSL2: /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/scripts/build-base.sh
+LineageOS 16.0 j3xnlte base build
+date_utc: 2026-12-28T21:21:34Z
+manifest: /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/manifest/lineage-16.0-j3xnlte-pinned.xml
+...
+WARNING: continuing with low disk because --allow-low-disk was given.
+
+Prerequisite check finished. --check-only was given, so no sync or build was run.
+Log: /tmp/j3-wrapper-log/logs/build-20261228-212134.log
+exit=0
+-- fake WSL1 rejection --
+WSL kernel: 4.4.0-19041-Microsoft
+[31;1mWrite-Error: [31;1mThis looks like WSL1. Native Android 9 builds need WSL2. Convert the distribution with: wsl --set-version <name> 2[0m
+exit=1
+-- non-Windows guard --
+[31;1mWrite-Error: [31;1mThis wrapper is for Windows. On WSL2 or Linux run: bash MIUI11-J320FN/scripts/build-base.sh[0m
+exit=1
+
+== repo launcher compatibility ==
+<repo not installed>
+repo launcher version 2.75
+       (from /tmp/repo-compat-test/bin/repo)
+git 2.43.0
+Python 3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]
+repo_manifest_exit=0
+repo_project_count=718
+
+== tool versions used for validation ==
+shellcheck: 0.12.0 (downloaded to /tmp, not a project dependency)
+pwsh: 7.7.1 (downloaded to /tmp, not a project dependency)
+repo launcher: 2.75 (sha256 d5a78beb87231cadcab6cf40a4db7ea563db70e67a21c249c99090fed6b448a7)
+No full repo sync, Android compile, kernel build, flash, or device test was run.

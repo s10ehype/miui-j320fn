@@ -1,0 +1,46 @@
+Manifest verification - 2026-12-28
+recorded_utc: 2026-12-28T21:21:57Z
+host: Linux z4nljmma5y 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+git: git version 2.43.0
+python3: Python 3.12.3
+
+== syntax check ==
+Manifest: /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/manifest/lineage-16.0-j3xnlte-pinned.xml
+Overlay:  /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/manifest/local_manifest.xml
+Full projects: 718 {'github': 293, 'gitea': 7, 'aosp': 418}
+Overlay projects: 9 {'gitea': 7, 'github': 2}
+Overlay matches full manifest: True
+PASS: manifest syntax, URL construction, path uniqueness, and SHA pinning are valid.
+exit=0
+
+== exact-commit network check ==
+command: python3 MIUI11-J320FN/tools/verify-manifest-revisions.py --mode network --jobs 8 --timeout 45 --retries 2 --report-json MIUI11-J320FN/logs/manifest-verification-2026-12-28.json --report-tsv MIUI11-J320FN/logs/manifest-verification-2026-12-28.tsv
+Manifest: /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/manifest/lineage-16.0-j3xnlte-pinned.xml
+Overlay:  /workspace/chats/7fcd7f4a8a668ab039000d29/MIUI11-J320FN/manifest/local_manifest.xml
+Full projects: 718 {'github': 293, 'gitea': 7, 'aosp': 418}
+Overlay projects: 9 {'gitea': 7, 'github': 2}
+Overlay matches full manifest: True
+Checking 727 pinned commits by exact fetch (jobs=8, timeout=45s, retries=2)...
+  checked 50/727
+  checked 100/727
+  checked 150/727
+  checked 200/727
+  checked 250/727
+  checked 300/727
+  checked 350/727
+  checked 400/727
+  checked 450/727
+  checked 500/727
+  checked 550/727
+  checked 600/727
+  checked 650/727
+  checked 700/727
+  checked 727/727
+full: 718/718 reachable; failures=0
+  aosp: 418/418
+  gitea: 7/7
+  github: 293/293
+overlay: 9/9 reachable; failures=0
+  gitea: 7/7
+  github: 2/2
+PASS: every checked project URL and pinned commit is reachable.
