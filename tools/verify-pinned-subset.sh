@@ -36,6 +36,24 @@ for cmd in git curl python3 sha256sum du; do
   fi
 done
 
+# This script deletes WORK_DIR before use. Refuse the repository itself, any
+# parent of it, and any directory inside it.
+repo_abs="$(python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$repo_root")"
+work_abs="$(python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$work")"
+case "$repo_abs/" in
+  "$work_abs"/*)
+    echo "Refusing unsafe WORK_DIR (it contains the repository): '$work'" >&2
+    exit 1
+    ;;
+esac
+case "$work_abs/" in
+  "$repo_abs"/*)
+    echo "Refusing unsafe WORK_DIR (it is inside the repository): '$work'" >&2
+    exit 1
+    ;;
+esac
+work="$work_abs"
+
 echo "date_utc: $(date -u '+%Y-%m-%dT%H:%M:%SZ')"
 echo "manifest: $manifest"
 echo "manifest_sha256: $(sha256sum "$manifest" | awk '{print $1}')"
@@ -55,11 +73,9 @@ cp "$manifest" "$work/manifest-repo/manifest/lineage-16.0-j3xnlte-pinned.xml"
   git -c user.name=verify -c user.email=verify@example.invalid commit -qm 'pinned manifest for subset verification'
 )
 
-if [ ! -x "$work/bin/repo" ]; then
-  echo "Downloading repo launcher..."
-  curl -fsSL -m 60 https://storage.googleapis.com/git-repo-downloads/repo -o "$work/bin/repo"
-  chmod +x "$work/bin/repo"
-fi
+echo "Downloading repo launcher..."
+curl -fsSL -m 60 https://storage.googleapis.com/git-repo-downloads/repo -o "$work/bin/repo"
+chmod +x "$work/bin/repo"
 export PATH="$work/bin:$PATH"
 repo_launcher="$(repo --version 2>&1 | sed -n '/repo launcher version/{p;q;}' || true)"
 echo "repo_launcher: ${repo_launcher:-version unknown}"
