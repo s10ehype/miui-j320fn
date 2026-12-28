@@ -41,7 +41,7 @@ repo init -u <URL_OF_THIS_REPOSITORY> -b <BRANCH> \
 repo sync -c -j"$(nproc)" --force-sync --no-clone-bundle --no-tags
 ```
 
-For a local clone whose branch is `main`, replace `-u` with `file:///path/to/miui11-j320fn-repo` and `<BRANCH>` with `main`. This `file://` plus `-m` path form was tested on 2026-12-28 with a temporary manifest repository.
+For a local clone whose branch is `main`, replace `-u` with `file:///path/to/miui-j320fn` and `<BRANCH>` with `main`. This `file://` plus `-m` path form was tested on 2026-12-28 with a temporary manifest repository.
 
 Then follow [the build guide](../docs/build-guide.md). A full `repo sync` and a ROM build have **not** been run by this project. A 7-project subset synced successfully; see [docs/build-attempt-2026-12-28.md](../docs/build-attempt-2026-12-28.md).
 

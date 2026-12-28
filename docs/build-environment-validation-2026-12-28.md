@@ -4,6 +4,8 @@
 
 **The build scripts were validated as far as this VM allows. No full sync or ROM build was run.**
 
+> **Follow-up (2026-12-28):** a later cleanup pass fixed the host-check early-exit bug and other script/tool issues, and added a seventh regression test. This report keeps its original captured results. See [cleanup-2026-12-28.md](cleanup-2026-12-28.md).
+
 The scripts start correctly, reject bad options, detect this VM's missing prerequisites, and pass host-check logic when the missing commands are stubbed. The real host still lacks Python 2.7, several LineageOS 16 build packages, disk space, RAM, and CPU cores. The Windows wrapper was parsed with PowerShell 7.7.1 and exercised with a fake `wsl.exe` on Linux; it was not run on a real Windows or WSL2 machine.
 
 ## Host inspected

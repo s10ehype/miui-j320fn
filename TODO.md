@@ -6,6 +6,7 @@ Research checked: **2026-12-28**.
 
 ## Current state
 
+- **Repository publication and CI (2026-12-28):** PR #2 was merged into `main` as `6d17d30`. GitHub Actions runs [52396834397](https://github.com/s10ehype/miui-j320fn/actions/runs/52396834397) (pull request) and [52397167870](https://github.com/s10ehype/miui-j320fn/actions/runs/52397167870) (merged `main`) completed as expected; all jobs passed except the revision-availability job, which is skipped on pull requests by design. A follow-up cleanup and bug-fix pass is recorded in [docs/cleanup-2026-12-28.md](docs/cleanup-2026-12-28.md).
 - Milestone 1 (research) has a documented baseline.
 - **Manifest verification (2026-12-28):** all **718/718** full-manifest projects and **9/9** overlay projects are reachable at their pinned commits. No repository, URL, or revision problem was found. See [docs/manifest-verification-2026-12-28.md](docs/manifest-verification-2026-12-28.md) and [logs/2026-12-28-manifest-verification.log](logs/2026-12-28-manifest-verification.log).
 - **Build-environment validation (2026-12-28):** build scripts were checked and tested on this VM; requirements were corrected (LineageOS 16 needs Python 2.7 as `python`, and its pinned source includes JDK 8/9 prebuilts). A full sync and compile still cannot run here. See [docs/build-environment-validation-2026-12-28.md](docs/build-environment-validation-2026-12-28.md).
@@ -57,7 +58,7 @@ Still needed to finish M1 on a real unit:
 - [x] Fast repository checks for build configuration, checksums, shell syntax, PowerShell parsing (when `pwsh` is present), and relative documentation links ([tools/check-repository.py](tools/check-repository.py)).
 - [x] Offline build-script host-check regression tests with stubbed missing tools ([tools/test-build-script.sh](tools/test-build-script.sh)).
 - [x] GitHub Actions workflow for fast checks, Windows PowerShell syntax, and scheduled/manual full revision-availability checks ([.github/workflows/repository-checks.yml](.github/workflows/repository-checks.yml)).
-- [ ] Observe the GitHub Actions workflow pass on GitHub after the next push (not yet run on GitHub).
+- [x] Observe the GitHub Actions workflow pass on GitHub on 2026-12-28: PR run 52396834397 and merged-`main` run 52397167870. See [logs/2026-12-28-github-actions.log](logs/2026-12-28-github-actions.log).
 
 ## Milestone 3 — Donor audit and fit plan
 

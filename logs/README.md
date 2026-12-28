@@ -13,6 +13,7 @@ This folder holds saved evidence from verification and build checks. Do not edit
 | [2026-12-28-subset-sync.log](2026-12-28-subset-sync.log) | 7-project subset sync; all 7 checked-out commits matched the pinned manifest | 2026-12-28 |
 | [2026-12-28-build-attempt.log](2026-12-28-build-attempt.log) | Build-host limits and the failed full-sync/build attempt on the Freebuff VM | 2026-12-28 |
 | [2026-12-28-build-env-validation.log](2026-12-28-build-env-validation.log) | Host check-only output, exact missing prerequisites, and disk/CPU/RAM warnings | 2026-12-28 |
+| [2026-12-28-github-actions.log](2026-12-28-github-actions.log) | GitHub REST API record of workflow runs, jobs, and step results for PR #2 and the merged `main` commit | 2026-12-28 |
 
 ## Reading the raw logs after the repository cleanup
 

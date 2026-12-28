@@ -73,6 +73,20 @@ PATH="$tmp/python3bin:$stub:$PATH" bash "$build_script" --check-only --allow-low
 check "python 3 as python exits 1" 1 $?
 grep -q 'Python 2.7' "$tmp/badpy.out" || { echo "FAIL: Python 2.7 message missing"; fail=$((fail + 1)); }
 
+# Regression: missing git/python3/make/gcc/g++ must not stop the host report early.
+limited="$tmp/limited-bin"
+mkdir -p "$limited"
+for cmd in dirname mkdir date tee uname nproc awk df sed; do
+  ln -s "$(command -v "$cmd")" "$limited/$cmd"
+done
+PATH="$limited" "$BASH" "$build_script" --check-only --allow-low-disk --build-root "$tmp/missing" > "$tmp/missing.out" 2>&1
+check "missing core tools report errors and exit 1" 1 $?
+grep -q '^Missing required commands: git curl python3 make gcc g++' "$tmp/missing.out" || { echo "FAIL: missing-command list incomplete"; fail=$((fail + 1)); }
+for expected in 'git: not found' 'python3: not found' 'make: not found' 'gcc: not found' 'g++: not found'; do
+  grep -qF "$expected" "$tmp/missing.out" || { echo "FAIL: missing '$expected' output"; fail=$((fail + 1)); }
+done
+grep -q 'Host prerequisite check failed' "$tmp/missing.out" || { echo "FAIL: host prerequisite failure summary missing"; fail=$((fail + 1)); }
+
 set -e
 echo "build-script tests: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

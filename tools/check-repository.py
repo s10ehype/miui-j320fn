@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run fast, offline repository checks for the MIUI11-J320FN project.
+"""Run fast, offline repository checks for the miui-j320fn project.
 
 Checks:
   - pinned manifest and local overlay syntax
@@ -152,9 +152,13 @@ def check_build_configuration():
         bad_artifacts = [
             line
             for line in tracked.stdout.splitlines()
-            if re.search(r"\.(zip|img|apk|jar|so|dex|vdex|odex|oat)$", line, re.I)
-            or line.startswith(("builds/", "vendor/"))
-            and not line.endswith(".gitkeep")
+            if (
+                re.search(r"\.(zip|img|apk|jar|so|dex|vdex|odex|oat)$", line, re.I)
+                or (
+                    line.startswith(("builds/", "vendor/"))
+                    and not line.endswith(".gitkeep")
+                )
+            )
         ]
         for line in bad_artifacts:
             print(f"FAIL: build output or proprietary artifact tracked in Git: {line}", file=sys.stderr)
@@ -208,8 +212,10 @@ def check_checksums():
         "docs/manifest-verification-2026-12-28.md",
         "docs/build-environment-validation-2026-12-28.md",
         "docs/binder-decision.md",
+        "docs/cleanup-2026-12-28.md",
         "docs/donor-audit.md",
         "docs/hardware-test-suite.md",
+        "logs/2026-12-28-github-actions.log",
     )
     listed = {rel for _, rel in entries}
     for rel in required_entries:

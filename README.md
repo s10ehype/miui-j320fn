@@ -202,9 +202,10 @@ The repository does not ask you to trust claims. Each claim links to a report an
 | Remote URL and pinned commit availability | **727/727 pass** — AOSP 418/418, GitHub 293/293, Gitea 7/7; every check succeeded on the first attempt; 718/718 full and 9/9 overlay reachable | [docs/manifest-verification-2026-12-28.md](docs/manifest-verification-2026-12-28.md), [TSV](logs/manifest-verification-2026-12-28.tsv), [JSON](logs/manifest-verification-2026-12-28.json) |
 | Requested kernel and vendor repositories | **Pass** — `kernel/samsung/sharkls`, `vendor/samsung/j3xnlte`, and `vendor/samsung/j3xlte` pinned commits equal both Gitea `HEAD` and `refs/heads/lineage-16.0` | [manifest-verification-2026-12-28.md](docs/manifest-verification-2026-12-28.md), [Gitea refs log](logs/2026-12-28-gitea-refs.log) |
 | Pinned subset sync | **7/7 pass** — seven small projects covering all three remotes and both recovered vendor trees synced; all checked-out commits match the manifest | [docs/build-attempt-2026-12-28.md](docs/build-attempt-2026-12-28.md), [subset log](logs/2026-12-28-subset-sync.log) |
-| Build script validation | **Pass on this VM as far as possible** — `bash -n`, ShellCheck 0.12.0, PowerShell 7.7.1 parse, fake-`wsl.exe` wrapper checks, and **6/6** offline host-check regression tests | [docs/build-environment-validation-2026-12-28.md](docs/build-environment-validation-2026-12-28.md) |
+| Build script validation | **Pass on this VM as far as possible** — `bash -n`, ShellCheck 0.12.0, PowerShell 7.7.1 parse, fake-`wsl.exe` wrapper checks, and **7/7** offline host-check regression tests after the cleanup fixes | [docs/build-environment-validation-2026-12-28.md](docs/build-environment-validation-2026-12-28.md), [cleanup report](docs/cleanup-2026-12-28.md) |
 | Build host prerequisites on this VM | **Expected fail (exit 1)** — missing `bc bison flex gperf lzop pngcrush schedtool xsltproc`, missing Python 2.7 `python`, and 8 GB free vs 250 GB required; warnings for 2 cores and 3 GiB RAM | [build-env log](logs/2026-12-28-build-env-validation.log) |
-| Repository checks | **Pass** — manifest syntax, build configuration, SHA-256 verification (23 files), shell syntax, PowerShell syntax, and all relative Markdown/HTML links; no tracked ROM, image, APK, or vendor blob | [tools/check-repository.py](tools/check-repository.py), [checksums/SHA256SUMS](checksums/SHA256SUMS) |
+| Repository checks | **Pass** — manifest syntax, build configuration, SHA-256 verification (25 files), shell syntax, PowerShell syntax, and all relative Markdown/HTML links; no tracked ROM, image, APK, or vendor blob | [tools/check-repository.py](tools/check-repository.py), [checksums/SHA256SUMS](checksums/SHA256SUMS) |
+| GitHub Actions | **Pass** — **3/3** jobs succeeded on merged `main` (run `52397167870`: static checks, Windows PowerShell syntax, all 727 pinned revisions); the pull-request run `52396834397` passed its 2 applicable jobs | [Actions log](logs/2026-12-28-github-actions.log), [workflow](.github/workflows/repository-checks.yml) |
 | Donor firmware server | **Pass for remote metadata** — official `V11.0.9.0.PCBMIXM` recovery ZIP (1,482,026,698 bytes) and fastboot package (1,806,560,244 bytes), plus alternate `V11.0.8.0` recovery ZIP (1,470,203,743 bytes), returned HTTP 200 | [docs/donor-audit.md](docs/donor-audit.md) |
 | Full base build and ROM | **Not run** | No ROM or ROM SHA-256 exists |
 | Hardware tests | **Not run** — every row is NOT RUN | [docs/hardware-test-suite.md](docs/hardware-test-suite.md) |
@@ -215,7 +216,7 @@ The repository does not ask you to trust claims. Each claim links to a report an
 - Real Windows/WSL2 and Windows PowerShell 5.1 were not available. The wrapper was tested with PowerShell 7.7.1 and a fake `wsl.exe` on Linux.
 - Donor firmware was not downloaded, hashed locally, extracted, or committed. Published MD5 values are not yet confirmed against a full local download.
 - No physical SM-J320FN was available. No test on the phone has run.
-- The GitHub Actions workflow is defined and locally validated, but its first GitHub-hosted run must be observed after the next push.
+- The live GitHub README page and Actions log pages were not reviewed in a browser here; the repository page and badge URLs were checked by HTTP, and workflow results were read through the GitHub API.
 
 ### How to verify the repository yourself
 
@@ -259,6 +260,7 @@ The full documentation index, suggested reading paths, and asset notes are in [d
 | [manifest/README.md](manifest/README.md) | Pinned LineageOS 16.0 base manifest and recovered vendor/common revisions |
 | [docs/manifest-verification-2026-12-28.md](docs/manifest-verification-2026-12-28.md) | Complete 718-project and 9-project overlay URL/commit verification report |
 | [docs/build-environment-validation-2026-12-28.md](docs/build-environment-validation-2026-12-28.md) | Tool requirements, host checks, script tests, exact errors, and wrapper limits |
+| [docs/cleanup-2026-12-28.md](docs/cleanup-2026-12-28.md) | Cleanup audit, local archive record, bugs fixed, and follow-up check results |
 | [docs/build-attempt-2026-12-28.md](docs/build-attempt-2026-12-28.md) | Build-host limits, 7-project subset sync evidence, and logs |
 | [docs/hardware-test-suite.md](docs/hardware-test-suite.md) | Repeatable SM-J320FN test suite and evidence template (all tests NOT RUN) |
 | [checksums/README.md](checksums/README.md) | What `SHA256SUMS` covers and why no ROM checksum exists |

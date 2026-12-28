@@ -93,7 +93,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build-base.ps1
 Use the fully pinned manifest from a local clone of this repository (example uses branch `main`):
 
 ```bash
-repo init -u file:///path/to/miui11-j320fn-repo -b main \
+repo init -u file:///path/to/miui-j320fn -b main \
   -m manifest/lineage-16.0-j3xnlte-pinned.xml
 repo sync -c -j"$(nproc)" --force-sync --no-clone-bundle --no-tags
 
@@ -103,7 +103,7 @@ breakfast j3xnlte
 mka bacon
 ```
 
-If this repository is hosted at a URL, replace `file:///path/to/miui11-j320fn-repo` with that URL and `main` with its branch. The `file://` plus `-m` path form was checked with a temporary manifest repository; a full sync and build were not run.
+If this repository is hosted at a URL, replace `file:///path/to/miui-j320fn` with that URL and `main` with its branch. The `file://` plus `-m` path form was checked with a temporary manifest repository; a full sync and build were not run.
 
 For a local overlay on the LineageOS base manifest instead, use [manifest/local_manifest.xml](../manifest/local_manifest.xml) in `.repo/local_manifests/` and then lock the platform with `repo manifest -r`. See [manifest/README.md](../manifest/README.md).
 

@@ -37,10 +37,11 @@ Research checked: **2026-12-28**. This is the full index for the repository. Sta
 | [build-guide.md](build-guide.md) | Reproducible build steps, host packages, pinned sources, known gaps, and validation | Plan and validation notes; full build not run on a capable host |
 | [manifest-verification-2026-12-28.md](manifest-verification-2026-12-28.md) | Full 718-project and 9-project overlay syntax and remote commit verification | **727/727 checks passed** on 2026-12-28 |
 | [build-environment-validation-2026-12-28.md](build-environment-validation-2026-12-28.md) | Corrected host requirements, script and wrapper tests, resolved issues, exact host errors | Offline checks pass; real host check-only fails as expected |
+| [cleanup-2026-12-28.md](cleanup-2026-12-28.md) | Follow-up repository cleanup, local archive record, bug fixes, and post-change checks | Archive local and verified; fixes tested offline; no ROM build |
 | [build-attempt-2026-12-28.md](build-attempt-2026-12-28.md) | VM limits, 7-project subset sync evidence, logs, and checksum scope | Subset 7/7 matched; full sync/build not run |
 | [manifest/README.md](../manifest/README.md) | Pinned manifest and overlay layout, project counts, recovered vendor/common revisions | All pins verified remotely |
 | [scripts/README.md](../scripts/README.md) | Build script options, host requirements, Windows/WSL2 wrapper, and safety limits | Scripts validated; no full build |
-| [checksums/README.md](../checksums/README.md) | What `SHA256SUMS` covers and why no ROM checksum exists | 23 checksummed files pass |
+| [checksums/README.md](../checksums/README.md) | What `SHA256SUMS` covers and why no ROM checksum exists | 25 checksummed files pass |
 | [logs/README.md](../logs/README.md) | Index of saved logs and notes on legacy path prefixes | Raw evidence files |
 
 ### Testing, roadmap, and legal

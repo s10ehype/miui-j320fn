@@ -149,8 +149,16 @@ if (( ${#missing[@]} > 0 )); then
   echo "See docs/build-guide.md section 2 and docs/build-environment-validation-2026-12-28.md."
   host_errors=1
 fi
-echo "git: $(git --version)"
-echo "python3: $(python3 --version 2>&1)"
+if command -v git >/dev/null 2>&1; then
+  echo "git: $(git --version 2>&1 | sed -n '1p' || true)"
+else
+  echo "git: not found"
+fi
+if command -v python3 >/dev/null 2>&1; then
+  echo "python3: $(python3 --version 2>&1 | sed -n '1p' || true)"
+else
+  echo "python3: not found"
+fi
 if command -v python >/dev/null 2>&1; then
   python_version="$(python --version 2>&1)"
   python_xy="$(python -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null || echo unknown)"
@@ -170,17 +178,29 @@ if command -v java >/dev/null 2>&1; then
 else
   echo "system java: not found (not required; pinned manifest includes prebuilts/jdk/jdk8 and prebuilts/jdk/jdk9)"
 fi
-make_version="$(make --version 2>&1 | sed -n '1p')"
-echo "make: $make_version"
-case "$make_version" in
-  'GNU Make'*) ;;
-  *)
-    echo "ERROR: GNU Make is required (the 'make' command is not GNU Make)."
-    host_errors=1
-    ;;
-esac
-echo "gcc: $(gcc --version 2>&1 | sed -n '1p')"
-echo "g++: $(g++ --version 2>&1 | sed -n '1p')"
+if command -v make >/dev/null 2>&1; then
+  make_version="$(make --version 2>&1 | sed -n '1p' || true)"
+  echo "make: ${make_version:-version unknown}"
+  case "$make_version" in
+    'GNU Make'*) ;;
+    *)
+      echo "ERROR: GNU Make is required (the 'make' command is not GNU Make)."
+      host_errors=1
+      ;;
+  esac
+else
+  echo "make: not found (GNU Make is required)"
+fi
+if command -v gcc >/dev/null 2>&1; then
+  echo "gcc: $(gcc --version 2>&1 | sed -n '1p' || true)"
+else
+  echo "gcc: not found"
+fi
+if command -v g++ >/dev/null 2>&1; then
+  echo "g++: $(g++ --version 2>&1 | sed -n '1p' || true)"
+else
+  echo "g++: not found"
+fi
 if command -v repo >/dev/null 2>&1; then
   echo "repo: $(command -v repo)"
 else
@@ -257,10 +277,14 @@ else
     git -c user.name='j3xnlte build script' -c user.email='build-script@example.invalid' commit -qm 'pinned manifest for j3xnlte build'
   )
 
+  MANIFEST_URL="$(python3 -c 'import pathlib, sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' "$MANIFEST_REPO")" \
+    || die "Could not convert the manifest repository path to a file URL."
+  echo "manifest_url: $MANIFEST_URL"
+
   mkdir -p "$TREE"
   cd "$TREE"
   echo "== repo init =="
-  "$REPO_BIN" init -u "file://$MANIFEST_REPO" -b main \
+  "$REPO_BIN" init -u "$MANIFEST_URL" -b main \
     -m manifest/lineage-16.0-j3xnlte-pinned.xml --no-clone-bundle
   echo "== repo sync (all pinned projects) =="
   "$REPO_BIN" sync -c -j"$JOBS" --force-sync --no-clone-bundle --no-tags
@@ -314,7 +338,12 @@ if (( ${#zips[@]} == 0 )); then
 fi
 
 for zip in "${zips[@]}"; do
-  sha256sum "$zip" | tee "$zip.sha256"
+  zip_dir="$(dirname "$zip")"
+  zip_name="$(basename "$zip")"
+  (
+    cd "$zip_dir"
+    sha256sum "$zip_name"
+  ) | tee "$zip.sha256"
 done
 
 echo

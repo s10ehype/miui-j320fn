@@ -1,0 +1,77 @@
+GitHub Actions verification — 2026-12-28
+Observed through the GitHub REST API. This is evidence from github.com, not a local run.
+
+Repository: https://github.com/s10ehype/miui-j320fn
+Workflow:   Repository checks (.github/workflows/repository-checks.yml)
+
+Pull request:
+  PR #2: https://github.com/s10ehype/miui-j320fn/pull/2
+  state: closed, merged: true
+  merged_at: 2026-12-28T22:15:45Z
+  merge_commit_sha: 6d17d30e8c947a449ce95ee769c8f1df79718dc5
+  head: freebuff/7fcd7f4a8a668ab039000d29
+  base: main
+
+Run 52396834397 (event: pull_request, branch: freebuff/7fcd7f4a8a668ab039000d29)
+  head_sha: 6c707f65012e7c7c40c180978337d9d9aeee368f
+  status: completed, conclusion: success
+  created_at: 2026-12-28T22:13:51Z, updated_at: 2026-12-28T22:14:09Z
+  url: https://github.com/s10ehype/miui-j320fn/actions/runs/52396834397
+  jobs:
+    Static repository checks: success (2026-12-28T22:13:58Z -> 2026-12-28T22:14:08Z)
+      Set up job: success
+      Check out repository: success
+      Set up Python: success
+      Validate manifest syntax: success
+      Verify SHA-256 records: success
+      Check shell syntax and lint: success
+      Test build script host checks: success
+      Run repository checks: success
+      Post Set up Python: success
+      Post Check out repository: success
+      Complete job: success
+    PowerShell wrapper syntax: success (2026-12-28T22:13:54Z -> 2026-12-28T22:14:06Z)
+      Set up job: success
+      Check out repository: success
+      Parse build-base.ps1 with Windows PowerShell: success
+      Post Check out repository: success
+      Complete job: success
+    Pinned revision availability: skipped
+      Job condition runs it only on main push, schedule, or workflow_dispatch.
+
+Run 52397167870 (event: push, branch: main)
+  head_sha: 6d17d30e8c947a449ce95ee769c8f1df79718dc5
+  status: completed, conclusion: success
+  created_at: 2026-12-28T22:15:47Z, updated_at: 2026-12-28T22:16:35Z
+  url: https://github.com/s10ehype/miui-j320fn/actions/runs/52397167870
+  jobs:
+    Static repository checks: success (2026-12-28T22:16:10Z -> 2026-12-28T22:16:22Z)
+      Set up job: success
+      Check out repository: success
+      Set up Python: success
+      Validate manifest syntax: success
+      Verify SHA-256 records: success
+      Check shell syntax and lint: success
+      Test build script host checks: success
+      Run repository checks: success
+      Post Set up Python: success
+      Post Check out repository: success
+      Complete job: success
+    PowerShell wrapper syntax: success (2026-12-28T22:15:51Z -> 2026-12-28T22:16:07Z)
+      Set up job: success
+      Check out repository: success
+      Parse build-base.ps1 with Windows PowerShell: success
+      Post Check out repository: success
+      Complete job: success
+    Pinned revision availability: success (2026-12-28T22:15:55Z -> 2026-12-28T22:16:35Z)
+      Set up job: success
+      Check out repository: success
+      Set up Python: success
+      Verify every pinned project and commit: success
+      Upload verification reports: success
+      Post Set up Python: success
+      Post Check out repository: success
+      Complete job: success
+
+Note: These runs cover README cleanup commit 6c707f6 and its merge commit 6d17d30.
+Later cleanup commits have their own runs.
